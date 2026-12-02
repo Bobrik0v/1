@@ -1502,3 +1502,17 @@ body.is-locked { overflow: hidden; }
   .hero__actions { margin-bottom: 0; }
   .quick__title { margin-top: 28px; }
 }
+
+/* Мобильный первый экран: коротко, кнопки в ряд, плитки сразу видны */
+.hero__short { display: none; }
+@media (max-width: 640px) {
+  .hero { padding: 22px 0 36px; }
+  .hero__title { font-size: 30px; line-height: 1.15; margin-bottom: 10px; }
+  .hero__subtitle { display: none; }
+  .hero__short { display: block; color: var(--text-muted); font-size: 15px; margin-bottom: 18px; }
+  .hero__actions { display: flex; flex-wrap: nowrap; gap: 10px; }
+  .hero__actions .btn { flex: 1; padding: 13px 10px; font-size: 15px; text-align: center; justify-content: center; }
+  .quick__title { margin-top: 26px; font-size: 18px; }
+  .quick__icon { font-size: 22px; }
+  .quick__item { gap: 2px; }
+}
