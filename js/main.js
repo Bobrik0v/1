@@ -1,19 +1,37 @@
-// Мобильное меню
-const burger = document.getElementById('burger');
-const nav = document.getElementById('nav');
+// Вкладки разделов: подсветка раздела, который сейчас на экране
+const tabs = document.getElementById('tabs');
+if (tabs) {
+  const box = tabs.querySelector('.tabs__inner');
+  const links = [...tabs.querySelectorAll('.tabs__link')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  let current = null, ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = tabs.getBoundingClientRect().bottom + 40;
+    let idx = -1;
+    sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= line) idx = i; });
+    // в самом низу страницы — последний раздел
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = links.length - 1;
+    const next = idx >= 0 ? links[idx] : null;
+    if (next === current) return;
+    if (current) current.classList.remove('is-active');
+    current = next;
+    if (current) {
+      current.classList.add('is-active');
+      box.scrollTo({ left: current.offsetLeft - box.clientWidth / 2 + current.clientWidth / 2, behavior: 'smooth' });
+    }
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
 
-burger.addEventListener('click', () => {
-  burger.classList.toggle('is-open');
-  nav.classList.toggle('is-open');
-});
-
-// Закрывать меню после клика по ссылке
-nav.addEventListener('click', (e) => {
-  if (e.target.classList.contains('nav__link')) {
-    burger.classList.remove('is-open');
-    nav.classList.remove('is-open');
-  }
-});
+// Кнопка «Наверх»
+const toTop = document.getElementById('toTop');
+if (toTop) {
+  const sync = () => (toTop.hidden = window.scrollY < 700);
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+}
 
 // Аккордеон материалов: раскрытие карточки по клику
 document.querySelectorAll('.material__head').forEach((head) => {
