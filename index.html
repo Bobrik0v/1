@@ -143,19 +143,21 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#" class="logo">3D-JET<span>.by</span></a>
-      <nav class="nav" id="nav">
-        <a href="#services" class="nav__link">Услуги</a>
-        <a href="#shop" class="nav__link">Товары</a>
-        <a href="#repair" class="nav__link">Ремонт техники</a>
-        <a href="#auto" class="nav__link">Автозапчасти</a>
-        <a href="#pricing" class="nav__link">Цены</a>
-        <a href="#contact" class="nav__link">Контакты</a>
-      </nav>
-      <a href="#contact" class="btn btn--small header__cta">Заказать печать</a>
-      <button class="burger" id="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#contact" class="btn btn--small header__cta">Оставить заявку</a>
     </div>
+    <nav class="tabs" id="tabs" aria-label="Разделы сайта">
+      <div class="container tabs__inner">
+        <a href="#shop" class="tabs__link">🛒 Товары</a>
+        <a href="#auto" class="tabs__link">🚗 Автозапчасти</a>
+        <a href="#scan" class="tabs__link">📐 Сканирование</a>
+        <a href="#repair" class="tabs__link">🔧 Ремонт техники</a>
+        <a href="#battery" class="tabs__link">🔋 Аккумуляторы</a>
+        <a href="#materials" class="tabs__link">🧪 Материалы</a>
+        <a href="#pricing" class="tabs__link">💰 Цены</a>
+        <a href="#faq" class="tabs__link">❓ Вопросы</a>
+        <a href="#contact" class="tabs__link">📞 Контакты</a>
+      </div>
+    </nav>
   </header>
 
   <!-- Главный экран -->
@@ -166,8 +168,8 @@
         <h1 class="hero__title">3D-печать на заказ <span class="grad">в&nbsp;Минске</span></h1>
         <p class="hero__subtitle">
           Напечатаем деталь по вашей модели, отсканируем и восстановим сломанную
-          запчасть, смоделируем изделие с нуля. Отправляем почтой
-          по всей Беларуси.
+          запчасть, смоделируем изделие с нуля. А ещё ремонтируем мелкую технику
+          и перепаковываем аккумуляторы. Отправляем почтой по всей Беларуси.
         </p>
         <div class="hero__actions">
           <a href="#contact" class="btn">Заказать печать</a>
@@ -183,6 +185,17 @@
         <div class="hero__circle"></div>
         <div class="hero__card hero__card--1">🖨️ Печать запущена</div>
         <div class="hero__card hero__card--2">📦 Отправлено почтой</div>
+      </div>
+    </div>
+    <div class="container">
+      <h2 class="quick__title">Что вам нужно?</h2>
+      <div class="quick">
+        <a class="quick__item" href="#contact"><span class="quick__icon">🖨️</span><b>Напечатать по модели</b><small>есть файл или ссылка</small></a>
+        <a class="quick__item" href="#shop"><span class="quick__icon">🛒</span><b>Готовые изделия</b><small>каталог с ценами</small></a>
+        <a class="quick__item" href="#auto"><span class="quick__icon">🚗</span><b>Автозапчасть</b><small>которой нет в продаже</small></a>
+        <a class="quick__item" href="#scan"><span class="quick__icon">📐</span><b>Копия по образцу</b><small>скан и 3D-модель</small></a>
+        <a class="quick__item" href="#repair"><span class="quick__icon">🔧</span><b>Ремонт техники</b><small>пылесосы, кофемашины</small></a>
+        <a class="quick__item" href="#battery"><span class="quick__icon">🔋</span><b>Аккумулятор</b><small>перепаковка банок</small></a>
       </div>
     </div>
   </section>
@@ -1078,6 +1091,8 @@
       </p>
     </div>
   </footer>
+
+  <a href="#" class="to-top" id="toTop" aria-label="Наверх" hidden>↑</a>
 
   <script src="js/products.js"></script>
   <script src="js/shop.js"></script>
